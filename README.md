@@ -30,3 +30,8 @@ The project is fully static and can be published directly with GitHub Pages. Upl
 - Subtle transitions with support for `prefers-reduced-motion`.
 
 The project intentionally does not include user accounts, persistent progress storage, or a formal level-unlocking system because those features are outside the approved scope.
+
+
+## Sprint 2 update
+
+The current increment adds an essential route focused on password safety, phishing, and personal-information protection, plus a final recommendations and additional-resources screen. The original ten learning experiences remain available for optional deeper practice.

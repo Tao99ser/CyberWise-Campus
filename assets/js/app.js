@@ -14,6 +14,8 @@ const files = {
   ai: "generative-ai.html",
   networks: "devices-networks.html",
   response: "incident-response.html",
+  route: "sprint2-route.html",
+  recommendations: "final-recommendations.html",
   credits: "credits.html"
 };
 
@@ -24,6 +26,8 @@ const ui = {
     close: "Cerrar menú",
     modules: "Módulos",
     home: "Inicio",
+    route: "Ruta esencial Sprint 2",
+    recommendations: "Recomendaciones y recursos",
     credits: "Créditos y referencias",
     start: "Comenzar aprendizaje",
     explore: "Explorar los módulos",
@@ -66,6 +70,8 @@ const ui = {
     close: "Close menu",
     modules: "Modules",
     home: "Home",
+    route: "Sprint 2 essential route",
+    recommendations: "Recommendations and resources",
     credits: "Credits and references",
     start: "Start learning",
     explore: "Explore the modules",
@@ -604,7 +610,9 @@ function drawerMarkup() {
       <div class="drawer-head"><h2>${ui[lang].modules}</h2><button class="menu-button" id="menu-close" type="button" aria-label="${ui[lang].close}">×</button></div>
       <nav class="drawer-nav">
         <a href="${files.home}" ${currentPage === "home" ? 'aria-current="page"' : ""}>${ui[lang].home}</a>
+        <a href="${files.route}" ${currentPage === "route" ? 'aria-current="page"' : ""}>${ui[lang].route}</a>
         ${nav}
+        <a href="${files.recommendations}" ${currentPage === "recommendations" ? 'aria-current="page"' : ""}>${ui[lang].recommendations}</a>
         <a href="${files.credits}" ${currentPage === "credits" ? 'aria-current="page"' : ""}>${ui[lang].credits}</a>
       </nav>
     </aside>`;
@@ -630,9 +638,9 @@ function homeMarkup() {
         <div class="hero-copy">
           <p class="eyebrow">${lang === "es" ? "Aprende. Decide. Protégete." : "Learn. Decide. Protect yourself."}</p>
           <h1 class="gradient-text">CyberWise Campus</h1>
-          <p class="lead">${lang === "es" ? "Diez experiencias breves para reconocer riesgos digitales y tomar decisiones más seguras en la vida universitaria." : "Ten short experiences to recognize digital risks and make safer decisions in university life."}</p>
+          <p class="lead">${lang === "es" ? "Una ruta esencial diseñada para completarse en ocho minutos o menos, más diez experiencias opcionales para profundizar en seguridad digital." : "An essential route designed to be completed in eight minutes or less, plus ten optional experiences to deepen your digital-security skills."}</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="${files.passwords}">${ui[lang].start}</a>
+            <a class="button button-primary" href="${files.route}">${ui[lang].start}</a>
             <a class="button button-secondary" href="#modules">${ui[lang].explore}</a>
           </div>
         </div>
@@ -640,6 +648,15 @@ function homeMarkup() {
           <img src="assets/images/digital-identity.webp" alt="${lang === "es" ? "Estudiante universitaria protegida por un escudo digital" : "University student protected by a digital shield"}" width="1400" height="788" fetchpriority="high">
           <div class="visual-note"><strong>5 × 2</strong><br>${lang === "es" ? "Cinco módulos y diez actividades prácticas." : "Five modules and ten practical activities."}</div>
         </div>
+      </section>
+      <section class="section sprint2-highlight" aria-labelledby="sprint2-route-title">
+        <div class="section-heading"><p class="eyebrow">Sprint 2</p><h2 id="sprint2-route-title">${lang === "es" ? "Ruta esencial de seguridad digital" : "Essential digital-security route"}</h2><p>${lang === "es" ? "Revisa los tres temas obligatorios del módulo en una secuencia breve: contraseñas, phishing y protección de información personal." : "Review the module's three required topics in a short sequence: passwords, phishing, and personal-information protection."}</p></div>
+        <div class="sprint2-route-grid">
+          <article class="panel route-card"><span class="route-step">1</span><h3>${t(lessons.passwords.title)}</h3><p>${lang === "es" ? "Crea credenciales largas y únicas y evita reutilizarlas." : "Create long, unique credentials and avoid reusing them."}</p></article>
+          <article class="panel route-card"><span class="route-step">2</span><h3>${t(lessons.phishing.title)}</h3><p>${lang === "es" ? "Identifica urgencia, enlaces sospechosos y solicitudes inesperadas." : "Identify urgency, suspicious links, and unexpected requests."}</p></article>
+          <article class="panel route-card"><span class="route-step">3</span><h3>${t(lessons.permissions.title)}</h3><p>${lang === "es" ? "Comparte solo los datos necesarios y revisa permisos de aplicaciones." : "Share only necessary data and review application permissions."}</p></article>
+        </div>
+        <div class="hero-actions"><a class="button button-primary" href="${files.route}">${lang === "es" ? "Iniciar ruta esencial" : "Start essential route"}</a></div>
       </section>
       <section class="section" id="modules">
         <div class="section-heading"><p class="eyebrow">${ui[lang].modules}</p><h2>${lang === "es" ? "Una ruta para cuidar tu identidad, tus datos y tus dispositivos" : "A path to protect your identity, data, and devices"}</h2></div>
@@ -673,7 +690,7 @@ function lessonMarkup(page) {
   const module = moduleForPage(page);
   const position = pageOrder.indexOf(page) + 1;
   const previous = position === 1 ? "home" : pageOrder[position - 2];
-  const next = position === pageOrder.length ? "credits" : pageOrder[position];
+  const next = position === pageOrder.length ? "recommendations" : pageOrder[position];
   return `
     <main id="main-content" class="site-shell">
       <div class="progress-wrap" aria-label="${ui[lang].screen} ${position} ${ui[lang].of} 10">
@@ -700,8 +717,82 @@ function lessonMarkup(page) {
       <p class="source-note">${ui[lang].source}: <a href="${lesson.source.url}" target="_blank" rel="noopener noreferrer">${lesson.source.name}</a></p>
       <nav class="pager" aria-label="${lang === "es" ? "Navegación entre lecciones" : "Lesson navigation"}">
         <a href="${files[previous]}"><small>${ui[lang].previous}</small><strong>${previous === "home" ? ui[lang].home : t(lessons[previous].title)}</strong></a>
-        <a href="${files[next]}"><small>${ui[lang].next}</small><strong>${next === "credits" ? ui[lang].credits : t(lessons[next].title)}</strong></a>
+        <a href="${files[next]}"><small>${ui[lang].next}</small><strong>${next === "recommendations" ? ui[lang].recommendations : t(lessons[next].title)}</strong></a>
       </nav>
+    </main>`;
+}
+
+
+function sprint2RouteMarkup() {
+  const steps = [
+    {
+      number: 1,
+      title: { es: "Contraseñas seguras", en: "Strong passwords" },
+      body: { es: "Usa una contraseña o frase de paso larga y única para cada cuenta. Un gestor confiable ayuda a evitar la reutilización.", en: "Use a long, unique password or passphrase for every account. A trusted password manager helps prevent reuse." },
+      link: files.passwords
+    },
+    {
+      number: 2,
+      title: { es: "Phishing y mensajes sospechosos", en: "Phishing and suspicious messages" },
+      body: { es: "Desconfía de la urgencia, los enlaces acortados y las solicitudes inesperadas de inicio de sesión. Verifica por un canal independiente.", en: "Be cautious with urgency, shortened links, and unexpected sign-in requests. Verify through an independent channel." },
+      link: files.phishing
+    },
+    {
+      number: 3,
+      title: { es: "Protección de información personal", en: "Personal-information protection" },
+      body: { es: "Comparte solo lo necesario y revisa permisos de cámara, micrófono, ubicación, contactos y archivos.", en: "Share only what is necessary and review permissions for camera, microphone, location, contacts, and files." },
+      link: files.permissions
+    }
+  ];
+  return `
+    <main id="main-content" class="site-shell">
+      <section class="hero lesson-hero">
+        <div class="hero-copy"><p class="eyebrow">Sprint 2 · ${lang === "es" ? "Ruta esencial" : "Essential route"}</p><h1 class="gradient-text">${lang === "es" ? "Tres decisiones para proteger tu vida digital" : "Three decisions to protect your digital life"}</h1><p class="lead">${lang === "es" ? "Esta ruta concentra los tres temas obligatorios del módulo y está diseñada para completarse en ocho minutos o menos. Las diez lecciones completas permanecen disponibles como profundización opcional." : "This route concentrates the module's three required topics and is designed to be completed in eight minutes or less. The ten full lessons remain available as optional deeper practice."}</p></div>
+        <div class="hero-visual"><img src="assets/images/social-engineering.webp" alt="${lang === "es" ? "Estudiante revisando señales de riesgo digital" : "Student reviewing digital-risk signals"}" width="1400" height="788"></div>
+      </section>
+      <section class="section">
+        <div class="sprint2-route-grid">${steps.map((step) => `<article class="panel route-card"><span class="route-step">${step.number}</span><h2>${t(step.title)}</h2><p>${t(step.body)}</p><a class="text-link" href="${step.link}">${lang === "es" ? "Abrir lección completa (opcional)" : "Open full lesson (optional)"}</a></article>`).join("")}</div>
+      </section>
+      <section class="campus-case" aria-labelledby="quick-scenario-title">
+        <div class="campus-case-icon">${iconMarkup("social", "module-icon-large")}</div>
+        <div><p class="eyebrow">${lang === "es" ? "Escenario rápido" : "Quick scenario"}</p><h2 id="quick-scenario-title">${lang === "es" ? "Tu cuenta universitaria será suspendida" : "Your university account will be suspended"}</h2><p>${lang === "es" ? "Recibes un mensaje que exige iniciar sesión en un enlace acortado durante los próximos 30 minutos. La decisión segura es no usar el enlace, verificar el aviso entrando directamente al portal institucional y reportar el mensaje si es falso." : "You receive a message demanding that you sign in through a shortened link within 30 minutes. The safe decision is not to use the link, verify the notice by opening the institutional portal directly, and report the message if it is false."}</p></div>
+      </section>
+      <section class="section"><article class="panel objective-panel"><p class="eyebrow">${lang === "es" ? "Comprobación rápida" : "Quick knowledge check"}</p><h2>${lang === "es" ? "Antes de continuar, recuerda" : "Before continuing, remember"}</h2><ul class="key-list"><li>${lang === "es" ? "Contraseñas largas y únicas." : "Long, unique passwords."}</li><li>${lang === "es" ? "Verifica mensajes sospechosos por un canal independiente." : "Verify suspicious messages through an independent channel."}</li><li>${lang === "es" ? "Comparte solo los datos y permisos necesarios." : "Share only the data and permissions that are necessary."}</li></ul></article></section>
+      <nav class="pager" aria-label="${lang === "es" ? "Navegación de la ruta Sprint 2" : "Sprint 2 route navigation"}"><a href="${files.home}"><small>${ui[lang].previous}</small><strong>${ui[lang].home}</strong></a><a href="${files.recommendations}"><small>${ui[lang].next}</small><strong>${ui[lang].recommendations}</strong></a></nav>
+    </main>`;
+}
+
+function recommendationsMarkup() {
+  const recs = lang === "es" ? [
+    "Usa contraseñas largas, únicas y almacenadas en un gestor confiable.",
+    "Activa autenticación multifactor siempre que esté disponible.",
+    "Verifica mensajes inesperados antes de abrir enlaces o archivos.",
+    "Limita la información personal que publicas o entregas a aplicaciones.",
+    "Mantén dispositivos y aplicaciones actualizados y reporta incidentes por canales oficiales."
+  ] : [
+    "Use long, unique passwords stored in a trusted password manager.",
+    "Enable multi-factor authentication whenever it is available.",
+    "Verify unexpected messages before opening links or files.",
+    "Limit the personal information you publish or provide to applications.",
+    "Keep devices and applications updated and report incidents through official channels."
+  ];
+  const resources = [
+    { name: "CISA - Secure Our World", url: "https://www.cisa.gov/secure-our-world" },
+    { name: "NIST Cybersecurity", url: "https://www.nist.gov/cybersecurity" },
+    { name: "FTC Consumer Advice - Scams", url: "https://consumer.ftc.gov/scams" }
+  ];
+  return `
+    <main id="main-content" class="site-shell">
+      <section class="hero lesson-hero">
+        <div class="hero-copy"><p class="eyebrow">Sprint 2 · ${lang === "es" ? "Cierre" : "Closure"}</p><h1 class="gradient-text">${ui[lang].recommendations}</h1><p class="lead">${lang === "es" ? "Consolida las decisiones más importantes del recorrido y conserva fuentes confiables para ampliar tu aprendizaje." : "Consolidate the most important decisions from the route and keep trusted sources for further learning."}</p></div>
+        <div class="hero-visual"><img src="assets/images/devices-response.webp" alt="${lang === "es" ? "Estudiante aplicando medidas de protección digital" : "Student applying digital-protection measures"}" width="1400" height="788"></div>
+      </section>
+      <section class="section lesson-grid">
+        <article class="panel objective-panel"><p class="eyebrow">${lang === "es" ? "Recomendaciones finales" : "Final recommendations"}</p><h2>${lang === "es" ? "Cinco acciones que vale la pena conservar" : "Five actions worth keeping"}</h2><ul class="key-list">${recs.map((r) => `<li>${r}</li>`).join("")}</ul></article>
+        <article class="panel"><p class="eyebrow">${lang === "es" ? "Recursos adicionales" : "Additional resources"}</p><h2>${lang === "es" ? "Continúa aprendiendo" : "Keep learning"}</h2><div class="credits-list">${resources.map((r) => `<div class="credit-item"><p><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name}</a></p></div>`).join("")}</div></article>
+      </section>
+      <section class="section"><article class="panel"><h2>${lang === "es" ? "Cierre de la ruta esencial" : "Essential-route completion"}</h2><p>${lang === "es" ? "Has revisado los tres temas esenciales del módulo: seguridad de contraseñas, identificación de phishing y protección de información personal. Puedes volver al inicio para explorar las lecciones completas y sus actividades interactivas." : "You have reviewed the module's three essential topics: password safety, phishing recognition, and personal-information protection. Return home to explore the full lessons and their interactive activities."}</p><div class="hero-actions"><a class="button button-primary" href="${files.home}">${ui[lang].home}</a><a class="button button-secondary" href="${files.credits}">${ui[lang].credits}</a></div></article></section>
+      <nav class="pager"><a href="${files.route}"><small>${ui[lang].previous}</small><strong>${ui[lang].route}</strong></a><a href="${files.credits}"><small>${ui[lang].next}</small><strong>${ui[lang].credits}</strong></a></nav>
     </main>`;
 }
 
@@ -720,14 +811,15 @@ function creditsMarkup() {
         <details><summary>${lang === "es" ? "Créditos de las ilustraciones" : "Illustration credits"}</summary><p>${lang === "es" ? "OpenAI. (2026). Serie de cinco ilustraciones educativas sobre identidad digital, ingeniería social, privacidad, nube e IA, y respuesta a incidentes [Imágenes generadas mediante inteligencia artificial]. Generadas para CyberWise Campus y revisadas antes de su publicación." : "OpenAI. (2026). Series of five educational illustrations on digital identity, social engineering, privacy, cloud and AI, and incident response [Artificial intelligence-generated images]. Generated for CyberWise Campus and reviewed before publication."}</p></details>
         <details><summary>${lang === "es" ? "Nota de autoría y verificación" : "Authorship and verification note"}</summary><p>${lang === "es" ? "La selección temática, organización pedagógica, revisión de fuentes, adaptación bilingüe, diseño e integración de la aplicación corresponden al desarrollo del estudiante. Las herramientas de IA se utilizaron como apoyo técnico y visual; el contenido fue contrastado con las fuentes enlazadas." : "The topic selection, learning structure, source review, bilingual adaptation, design, and application integration are part of the student's development. AI tools supported technical and visual work; the content was checked against the linked sources."}</p></details>
       </section>
-      <nav class="pager"><a href="${files.response}"><small>${ui[lang].previous}</small><strong>${t(lessons.response.title)}</strong></a><a href="${files.home}"><small>${ui[lang].next}</small><strong>${ui[lang].home}</strong></a></nav>
+      <nav class="pager"><a href="${files.recommendations}"><small>${ui[lang].previous}</small><strong>${ui[lang].recommendations}</strong></a><a href="${files.home}"><small>${ui[lang].next}</small><strong>${ui[lang].home}</strong></a></nav>
     </main>`;
 }
 
 function render() {
   document.documentElement.lang = lang;
-  document.title = currentPage === "home" ? "CyberWise Campus" : currentPage === "credits" ? `${ui[lang].credits} | CyberWise Campus` : `${t(lessons[currentPage].title)} | CyberWise Campus`;
-  const content = currentPage === "home" ? homeMarkup() : currentPage === "credits" ? creditsMarkup() : lessonMarkup(currentPage);
+  const specialTitles = { route: ui[lang].route, recommendations: ui[lang].recommendations, credits: ui[lang].credits };
+  document.title = currentPage === "home" ? "CyberWise Campus" : specialTitles[currentPage] ? `${specialTitles[currentPage]} | CyberWise Campus` : `${t(lessons[currentPage].title)} | CyberWise Campus`;
+  const content = currentPage === "home" ? homeMarkup() : currentPage === "route" ? sprint2RouteMarkup() : currentPage === "recommendations" ? recommendationsMarkup() : currentPage === "credits" ? creditsMarkup() : lessonMarkup(currentPage);
   document.getElementById("app").innerHTML = `${headerMarkup()}${drawerMarkup()}${content}${footerMarkup()}`;
   bindUI();
 }
@@ -773,7 +865,7 @@ function showNoAnswer(container) {
 
 function bindActivity() {
   const container = document.querySelector(".activity");
-  if (!container || currentPage === "home" || currentPage === "credits") return;
+  if (!container || ["home", "route", "recommendations", "credits"].includes(currentPage)) return;
   const lesson = lessons[currentPage];
   const activity = lesson.activity;
 

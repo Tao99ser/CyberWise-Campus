@@ -592,3 +592,36 @@ summary { cursor: pointer; color: var(--cyan); font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+
+/* Sprint 2 visible increment */
+.sprint2-highlight {
+  margin: 1rem 0 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(53, 230, 210, .28);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(53,230,210,.08), rgba(77,163,255,.06));
+}
+.sprint2-route-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.route-card { position: relative; }
+.route-card h2 { font-size: 1.45rem; margin-top: .7rem; }
+.route-card p { color: #c9d8e6; }
+.route-step {
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: var(--navy-950);
+  font-weight: 900;
+}
+.text-link { color: var(--cyan); font-weight: 800; text-underline-offset: 3px; }
+
+@media (max-width: 780px) {
+  .sprint2-route-grid { grid-template-columns: 1fr; }
+}
