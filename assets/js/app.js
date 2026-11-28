@@ -26,7 +26,7 @@ const ui = {
     close: "Cerrar menú",
     modules: "Módulos",
     home: "Inicio",
-    route: "Ruta esencial Sprint 2",
+    route: "Ruta esencial de seguridad digital",
     recommendations: "Recomendaciones y recursos",
     credits: "Créditos y referencias",
     start: "Comenzar aprendizaje",
@@ -70,7 +70,7 @@ const ui = {
     close: "Close menu",
     modules: "Modules",
     home: "Home",
-    route: "Sprint 2 essential route",
+    route: "Essential Digital Security Route",
     recommendations: "Recommendations and resources",
     credits: "Credits and references",
     start: "Start learning",
@@ -650,7 +650,7 @@ function homeMarkup() {
         </div>
       </section>
       <section class="section sprint2-highlight" aria-labelledby="sprint2-route-title">
-        <div class="section-heading"><p class="eyebrow">Sprint 2</p><h2 id="sprint2-route-title">${lang === "es" ? "Ruta esencial de seguridad digital" : "Essential digital-security route"}</h2><p>${lang === "es" ? "Revisa los tres temas obligatorios del módulo en una secuencia breve: contraseñas, phishing y protección de información personal." : "Review the module's three required topics in a short sequence: passwords, phishing, and personal-information protection."}</p></div>
+        <div class="section-heading"><p class="eyebrow">${lang === "es" ? "Ruta esencial" : "Essential route"}</p><h2 id="sprint2-route-title">${lang === "es" ? "Ruta esencial de seguridad digital" : "Essential digital-security route"}</h2><p>${lang === "es" ? "Revisa los tres temas obligatorios del módulo en una secuencia breve: contraseñas, phishing y protección de información personal." : "Review the module's three required topics in a short sequence: passwords, phishing, and personal-information protection."}</p></div>
         <div class="sprint2-route-grid">
           <article class="panel route-card"><span class="route-step">1</span><h3>${t(lessons.passwords.title)}</h3><p>${lang === "es" ? "Crea credenciales largas y únicas y evita reutilizarlas." : "Create long, unique credentials and avoid reusing them."}</p></article>
           <article class="panel route-card"><span class="route-step">2</span><h3>${t(lessons.phishing.title)}</h3><p>${lang === "es" ? "Identifica urgencia, enlaces sospechosos y solicitudes inesperadas." : "Identify urgency, suspicious links, and unexpected requests."}</p></article>
@@ -747,7 +747,7 @@ function sprint2RouteMarkup() {
   return `
     <main id="main-content" class="site-shell">
       <section class="hero lesson-hero">
-        <div class="hero-copy"><p class="eyebrow">Sprint 2 · ${lang === "es" ? "Ruta esencial" : "Essential route"}</p><h1 class="gradient-text">${lang === "es" ? "Tres decisiones para proteger tu vida digital" : "Three decisions to protect your digital life"}</h1><p class="lead">${lang === "es" ? "Esta ruta concentra los tres temas obligatorios del módulo y está diseñada para completarse en ocho minutos o menos. Las diez lecciones completas permanecen disponibles como profundización opcional." : "This route concentrates the module's three required topics and is designed to be completed in eight minutes or less. The ten full lessons remain available as optional deeper practice."}</p></div>
+        <div class="hero-copy"><p class="eyebrow">${lang === "es" ? "Ruta esencial" : "Essential route"}</p><h1 class="gradient-text">${lang === "es" ? "Tres decisiones para proteger tu vida digital" : "Three decisions to protect your digital life"}</h1><p class="lead">${lang === "es" ? "Esta ruta concentra los tres temas obligatorios del módulo y está diseñada para completarse en ocho minutos o menos. Las diez lecciones completas permanecen disponibles como profundización opcional." : "This route concentrates the module's three required topics and is designed to be completed in eight minutes or less. The ten full lessons remain available as optional deeper practice."}</p></div>
         <div class="hero-visual"><img src="assets/images/social-engineering.webp" alt="${lang === "es" ? "Estudiante revisando señales de riesgo digital" : "Student reviewing digital-risk signals"}" width="1400" height="788"></div>
       </section>
       <section class="section">
@@ -758,7 +758,7 @@ function sprint2RouteMarkup() {
         <div><p class="eyebrow">${lang === "es" ? "Escenario rápido" : "Quick scenario"}</p><h2 id="quick-scenario-title">${lang === "es" ? "Tu cuenta universitaria será suspendida" : "Your university account will be suspended"}</h2><p>${lang === "es" ? "Recibes un mensaje que exige iniciar sesión en un enlace acortado durante los próximos 30 minutos. La decisión segura es no usar el enlace, verificar el aviso entrando directamente al portal institucional y reportar el mensaje si es falso." : "You receive a message demanding that you sign in through a shortened link within 30 minutes. The safe decision is not to use the link, verify the notice by opening the institutional portal directly, and report the message if it is false."}</p></div>
       </section>
       <section class="section"><article class="panel objective-panel"><p class="eyebrow">${lang === "es" ? "Comprobación rápida" : "Quick knowledge check"}</p><h2>${lang === "es" ? "Antes de continuar, recuerda" : "Before continuing, remember"}</h2><ul class="key-list"><li>${lang === "es" ? "Contraseñas largas y únicas." : "Long, unique passwords."}</li><li>${lang === "es" ? "Verifica mensajes sospechosos por un canal independiente." : "Verify suspicious messages through an independent channel."}</li><li>${lang === "es" ? "Comparte solo los datos y permisos necesarios." : "Share only the data and permissions that are necessary."}</li></ul></article></section>
-      <nav class="pager" aria-label="${lang === "es" ? "Navegación de la ruta Sprint 2" : "Sprint 2 route navigation"}"><a href="${files.home}"><small>${ui[lang].previous}</small><strong>${ui[lang].home}</strong></a><a href="${files.recommendations}"><small>${ui[lang].next}</small><strong>${ui[lang].recommendations}</strong></a></nav>
+      <nav class="pager" aria-label="${lang === "es" ? "Navegación de la ruta esencial" : "Essential route navigation"}"><a href="${files.home}"><small>${ui[lang].previous}</small><strong>${ui[lang].home}</strong></a><a href="${files.recommendations}"><small>${ui[lang].next}</small><strong>${ui[lang].recommendations}</strong></a></nav>
     </main>`;
 }
 
@@ -784,7 +784,7 @@ function recommendationsMarkup() {
   return `
     <main id="main-content" class="site-shell">
       <section class="hero lesson-hero">
-        <div class="hero-copy"><p class="eyebrow">Sprint 2 · ${lang === "es" ? "Cierre" : "Closure"}</p><h1 class="gradient-text">${ui[lang].recommendations}</h1><p class="lead">${lang === "es" ? "Consolida las decisiones más importantes del recorrido y conserva fuentes confiables para ampliar tu aprendizaje." : "Consolidate the most important decisions from the route and keep trusted sources for further learning."}</p></div>
+        <div class="hero-copy"><p class="eyebrow">${lang === "es" ? "Cierre" : "Closure"}</p><h1 class="gradient-text">${ui[lang].recommendations}</h1><p class="lead">${lang === "es" ? "Consolida las decisiones más importantes del recorrido y conserva fuentes confiables para ampliar tu aprendizaje." : "Consolidate the most important decisions from the route and keep trusted sources for further learning."}</p></div>
         <div class="hero-visual"><img src="assets/images/devices-response.webp" alt="${lang === "es" ? "Estudiante aplicando medidas de protección digital" : "Student applying digital-protection measures"}" width="1400" height="788"></div>
       </section>
       <section class="section lesson-grid">
