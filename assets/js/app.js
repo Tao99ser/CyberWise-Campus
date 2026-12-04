@@ -1,6 +1,7 @@
 "use strict";
 
 const pageOrder = ["passwords", "mfa", "phishing", "links", "footprint", "permissions", "cloud", "ai", "networks", "response"];
+const essentialRoute = ["passwords", "phishing", "permissions"];
 
 const files = {
   home: "index.html",
@@ -688,14 +689,47 @@ function activityMarkup(activity) {
 function lessonMarkup(page) {
   const lesson = lessons[page];
   const module = moduleForPage(page);
-  const position = pageOrder.indexOf(page) + 1;
-  const previous = position === 1 ? "home" : pageOrder[position - 2];
-  const next = position === pageOrder.length ? "recommendations" : pageOrder[position];
+const standardPosition = pageOrder.indexOf(page) + 1;
+
+const isEssentialRoute =
+  new URLSearchParams(window.location.search).get("route") === "essential" &&
+  essentialRoute.includes(page);
+
+const essentialPosition = essentialRoute.indexOf(page) + 1;
+
+const position = isEssentialRoute ? essentialPosition : standardPosition;
+const totalScreens = isEssentialRoute ? essentialRoute.length : pageOrder.length;
+
+const previous = isEssentialRoute
+  ? essentialPosition === 1
+    ? "route"
+    : essentialRoute[essentialPosition - 2]
+  : standardPosition === 1
+    ? "home"
+    : pageOrder[standardPosition - 2];
+
+const next = isEssentialRoute
+  ? essentialPosition === essentialRoute.length
+    ? "route"
+    : essentialRoute[essentialPosition]
+  : standardPosition === pageOrder.length
+    ? "recommendations"
+    : pageOrder[standardPosition];
+
+const previousHref =
+  isEssentialRoute && previous !== "route"
+    ? `${files[previous]}?route=essential`
+    : files[previous];
+
+const nextHref =
+  isEssentialRoute && next !== "route"
+    ? `${files[next]}?route=essential`
+    : files[next];
   return `
     <main id="main-content" class="site-shell">
-      <div class="progress-wrap" aria-label="${ui[lang].screen} ${position} ${ui[lang].of} 10">
+      <div class="progress-wrap" aria-label="${ui[lang].screen} ${position} ${ui[lang].of} ${totalScreens}">
         <div class="progress-meta"><span>${ui[lang].module} ${module.number}: ${t(module.title)}</span><span>${ui[lang].screen} ${position} ${ui[lang].of} 10</span></div>
-        <div class="progress-track"><div class="progress-bar" style="width:${position * 10}%"></div></div>
+        <div class="progress-track"><div class="progress-bar" style="width:${(position / totalScreens) * 100}%"></div></div>
       </div>
       <section class="hero lesson-hero">
         <div class="hero-copy"><div class="lesson-module-label">${iconMarkup(module.icon)}<p class="eyebrow">${ui[lang].module} ${module.number} · ${t(module.title)}</p></div><h1 class="gradient-text">${t(lesson.title)}</h1><p class="lead">${t(lesson.summary)}</p></div>
@@ -716,9 +750,8 @@ function lessonMarkup(page) {
       </section>
       <p class="source-note">${ui[lang].source}: <a href="${lesson.source.url}" target="_blank" rel="noopener noreferrer">${lesson.source.name}</a></p>
       <nav class="pager" aria-label="${lang === "es" ? "Navegación entre lecciones" : "Lesson navigation"}">
-        <a href="${files[previous]}"><small>${ui[lang].previous}</small><strong>${previous === "home" ? ui[lang].home : t(lessons[previous].title)}</strong></a>
-        <a href="${files[next]}"><small>${ui[lang].next}</small><strong>${next === "recommendations" ? ui[lang].recommendations : t(lessons[next].title)}</strong></a>
-      </nav>
+        <a href="${previousHref}"><small>${ui[lang].previous}</small><strong>${previous === "home" ? ui[lang].home : previous === "route" ? ui[lang].route : t(lessons[previous].title)}</strong></a>
+        <a href="${nextHref}"><small>${ui[lang].next}</small><strong>${next === "recommendations" ? ui[lang].recommendations : next === "route" ? ui[lang].route : t(lessons[next].title)}</strong></a>
     </main>`;
 }
 
@@ -729,19 +762,19 @@ function sprint2RouteMarkup() {
       number: 1,
       title: { es: "Contraseñas seguras", en: "Strong passwords" },
       body: { es: "Usa una contraseña o frase de paso larga y única para cada cuenta. Un gestor confiable ayuda a evitar la reutilización.", en: "Use a long, unique password or passphrase for every account. A trusted password manager helps prevent reuse." },
-      link: files.passwords
+      link: `${files.passwords}?route=essential`
     },
     {
       number: 2,
       title: { es: "Phishing y mensajes sospechosos", en: "Phishing and suspicious messages" },
       body: { es: "Desconfía de la urgencia, los enlaces acortados y las solicitudes inesperadas de inicio de sesión. Verifica por un canal independiente.", en: "Be cautious with urgency, shortened links, and unexpected sign-in requests. Verify through an independent channel." },
-      link: files.phishing
+      link: `${files.phishing}?route=essential`
     },
     {
       number: 3,
       title: { es: "Protección de información personal", en: "Personal-information protection" },
       body: { es: "Comparte solo lo necesario y revisa permisos de cámara, micrófono, ubicación, contactos y archivos.", en: "Share only what is necessary and review permissions for camera, microphone, location, contacts, and files." },
-      link: files.permissions
+      link: `${files.permissions}?route=essential`
     }
   ];
   return `
