@@ -1,5 +1,5 @@
 "use strict";
-
+// Sprint 3 essential route update
 const pageOrder = ["passwords", "mfa", "phishing", "links", "footprint", "permissions", "cloud", "ai", "networks", "response"];
 const essentialRoute = ["passwords", "phishing", "permissions"];
 
