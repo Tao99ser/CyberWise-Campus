@@ -790,7 +790,95 @@ function sprint2RouteMarkup() {
         <div class="campus-case-icon">${iconMarkup("social", "module-icon-large")}</div>
         <div><p class="eyebrow">${lang === "es" ? "Escenario rápido" : "Quick scenario"}</p><h2 id="quick-scenario-title">${lang === "es" ? "Tu cuenta universitaria será suspendida" : "Your university account will be suspended"}</h2><p>${lang === "es" ? "Recibes un mensaje que exige iniciar sesión en un enlace acortado durante los próximos 30 minutos. La decisión segura es no usar el enlace, verificar el aviso entrando directamente al portal institucional y reportar el mensaje si es falso." : "You receive a message demanding that you sign in through a shortened link within 30 minutes. The safe decision is not to use the link, verify the notice by opening the institutional portal directly, and report the message if it is false."}</p></div>
       </section>
-      <section class="section"><article class="panel objective-panel"><p class="eyebrow">${lang === "es" ? "Comprobación rápida" : "Quick knowledge check"}</p><h2>${lang === "es" ? "Antes de continuar, recuerda" : "Before continuing, remember"}</h2><ul class="key-list"><li>${lang === "es" ? "Contraseñas largas y únicas." : "Long, unique passwords."}</li><li>${lang === "es" ? "Verifica mensajes sospechosos por un canal independiente." : "Verify suspicious messages through an independent channel."}</li><li>${lang === "es" ? "Comparte solo los datos y permisos necesarios." : "Share only the data and permissions that are necessary."}</li></ul></article></section>
+      <section class="section">
+  <article class="panel objective-panel">
+    <p class="eyebrow">
+      ${lang === "es" ? "Comprobación final" : "Final knowledge check"}
+    </p>
+
+    <h2>
+      ${lang === "es"
+        ? "Comprueba lo aprendido en la ruta esencial"
+        : "Check what you learned in the essential route"}
+    </h2>
+
+    <form id="essential-knowledge-check" class="knowledge-check">
+
+      <fieldset>
+        <legend>
+          ${lang === "es"
+            ? "1. ¿Cuál es la práctica más segura para proteger tus cuentas?"
+            : "1. Which practice is safest for protecting your accounts?"}
+        </legend>
+
+        <label>
+          <input type="radio" name="q1" value="a">
+          ${lang === "es"
+            ? "Usar la misma contraseña en varias cuentas."
+            : "Use the same password for several accounts."}
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="b">
+          ${lang === "es"
+            ? "Usar contraseñas largas y únicas."
+            : "Use long and unique passwords."}
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>
+          ${lang === "es"
+            ? "2. ¿Qué debes hacer ante un mensaje sospechoso?"
+            : "2. What should you do when receiving a suspicious message?"}
+        </legend>
+
+        <label>
+          <input type="radio" name="q2" value="a">
+          ${lang === "es"
+            ? "Abrir inmediatamente el enlace."
+            : "Open the link immediately."}
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="b">
+          ${lang === "es"
+            ? "Verificar el mensaje mediante un canal independiente."
+            : "Verify the message through an independent channel."}
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>
+          ${lang === "es"
+            ? "3. ¿Cómo debes gestionar tus datos personales?"
+            : "3. How should you manage your personal information?"}
+        </legend>
+
+        <label>
+          <input type="radio" name="q3" value="a">
+          ${lang === "es"
+            ? "Compartir únicamente los datos y permisos necesarios."
+            : "Share only the data and permissions that are necessary."}
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="b">
+          ${lang === "es"
+            ? "Aceptar todos los permisos solicitados."
+            : "Accept every requested permission."}
+        </label>
+      </fieldset>
+
+      <button type="button" id="check-essential-answers" class="button primary">
+        ${lang === "es" ? "Comprobar respuestas" : "Check answers"}
+      </button>
+
+      <div id="essential-feedback" class="feedback-box" aria-live="polite"></div>
+
+    </form>
+  </article>
+</section>
       <nav class="pager" aria-label="${lang === "es" ? "Navegación de la ruta esencial" : "Essential route navigation"}"><a href="${files.home}"><small>${ui[lang].previous}</small><strong>${ui[lang].home}</strong></a><a href="${files.recommendations}"><small>${ui[lang].next}</small><strong>${ui[lang].recommendations}</strong></a></nav>
     </main>`;
 }
@@ -867,6 +955,47 @@ function bindUI() {
   openButton.addEventListener("click", () => { drawer.classList.add("open"); overlay.classList.add("show"); openButton.setAttribute("aria-expanded", "true"); closeButton.focus(); });
   closeButton.addEventListener("click", closeDrawer);
   overlay.addEventListener("click", closeDrawer);
+  const essentialCheckButton = document.getElementById("check-essential-answers");
+
+if (essentialCheckButton) {
+  essentialCheckButton.addEventListener("click", () => {
+    const form = document.getElementById("essential-knowledge-check");
+    const feedback = document.getElementById("essential-feedback");
+
+    const q1 = form.querySelector('input[name="q1"]:checked');
+    const q2 = form.querySelector('input[name="q2"]:checked');
+    const q3 = form.querySelector('input[name="q3"]:checked');
+
+    if (!q1 || !q2 || !q3) {
+      feedback.textContent =
+        lang === "es"
+          ? "Responde las tres preguntas antes de comprobar tus respuestas."
+          : "Answer all three questions before checking your answers.";
+      feedback.className = "feedback-box error";
+      return;
+    }
+
+    let score = 0;
+
+    if (q1.value === "b") score++;
+    if (q2.value === "b") score++;
+    if (q3.value === "a") score++;
+
+    if (score === 3) {
+      feedback.innerHTML =
+        lang === "es"
+          ? "<strong>¡Muy bien!</strong> Has aplicado correctamente las tres prácticas esenciales de seguridad digital."
+          : "<strong>Great job!</strong> You correctly applied the three essential digital-security practices.";
+      feedback.className = "feedback-box success";
+    } else {
+      feedback.innerHTML =
+        lang === "es"
+          ? `<strong>Resultado: ${score}/3.</strong> Revisa los temas esenciales e inténtalo nuevamente.`
+          : `<strong>Score: ${score}/3.</strong> Review the essential topics and try again.`;
+      feedback.className = "feedback-box error";
+    }
+  });
+}
   bindActivity();
 }
 
