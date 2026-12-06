@@ -728,7 +728,7 @@ const nextHref =
   return `
     <main id="main-content" class="site-shell">
       <div class="progress-wrap" aria-label="${ui[lang].screen} ${position} ${ui[lang].of} ${totalScreens}">
-        <div class="progress-meta"><span>${ui[lang].module} ${module.number}: ${t(module.title)}</span><span>${ui[lang].screen} ${position} ${ui[lang].of} 10</span></div>
+        <div class="progress-meta"><span>${ui[lang].module} ${module.number}: ${t(module.title)}</span><span>${ui[lang].screen} ${position} ${ui[lang].of} ${totalScreens}</span></div>
         <div class="progress-track"><div class="progress-bar" style="width:${(position / totalScreens) * 100}%"></div></div>
       </div>
       <section class="hero lesson-hero">
